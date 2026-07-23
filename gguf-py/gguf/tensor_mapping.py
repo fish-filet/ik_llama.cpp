@@ -711,6 +711,22 @@ class TensorNameMap:
                 "model.layers.{bid}.post_attention_layernorm",
             ),
         },
+        MODEL_ARCH.GEMMA4: {
+            MODEL_TENSOR.ATTN_POST_NORM: (
+                "model.layers.{bid}.post_attention_layernorm",
+            ),
+            MODEL_TENSOR.FFN_NORM: (
+                "model.layers.{bid}.ffn_norm",
+            ),
+        },
+        MODEL_ARCH.GEMMA4_MTP: {
+            MODEL_TENSOR.ATTN_POST_NORM: (
+                "model.layers.{bid}.post_attention_layernorm",
+            ),
+            MODEL_TENSOR.FFN_NORM: (
+                "model.layers.{bid}.ffn_norm",
+            ),
+        },
         # openPangu-2.0: disambiguate the sandwich norms (post_attention/pre_mlp/post_mlp)
         # from the generic collisions, and pin all Pangu-only block tensors.
         MODEL_ARCH.OPENPANGU: {

@@ -1741,7 +1741,7 @@ bool create_tensors_helper::create_qwen35_tensors(const LLM_TN & tn) {
         // Skip loading MTP layers if the feature is disabled
         if (!model.mtp) {
             if (is_mtp_layer) {
-                flags |= llama_model_loader::TENSOR_SKIP;
+                flags |= llama_model_loader::TENSOR_SKIP | llama_model_loader::TENSOR_NOT_REQUIRED;
             }
         }
         const int mtp_opt = is_mtp_layer ? llama_model_loader::TENSOR_NOT_REQUIRED : 0;
